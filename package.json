@@ -1,0 +1,21 @@
+{
+  "name": "hermes-live",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Read-only local work canvas for Hermes Agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.4"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "esbuild scenes/index.js --bundle --format=esm --target=es2023 --minify --legal-comments=inline --outfile=web/core.js --banner:js=\"/*! Three.js MIT License. See scenes/THREE-LICENSE.txt */\"",
+    "prestart": "npm run build"
+  },
+  "dependencies": {
+    "esbuild": "0.27.7",
+    "three": "0.180.0"
+  }
+}

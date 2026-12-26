@@ -1,0 +1,12 @@
+.env*
+node_modules/
+.DS_Store
+*.log
+coverage/
+
+# Browser bundle generated from scenes/
+/web/core.js
+
+# Local agent outputs in the working directory
+/section*.txt
+/section*.txt.json

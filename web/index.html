@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Hermes Live · 本地工作台</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <button id="menu" aria-label="切换会话列表" data-icon="panel"></button>
+        <svg viewBox="0 0 38 34" width="34" height="30" aria-hidden="true" fill="currentColor">
+          <path d="M1 4h35L23 29H12l4.2-8h5l2.1-4H9L5.4 11h21l1.2-2.3H4z" />
+        </svg>
+        <h1>Hermes <strong>Live</strong></h1>
+      </div>
+      <div class="connection"><i></i><span id="connection" aria-live="polite">连接中</span></div>
+      <div class="spacer"></div>
+      <div id="signal">
+        <i></i><span id="rtt">— ms</span
+        ><svg viewBox="0 0 100 24" aria-hidden="true"><path id="wave" /></svg>
+      </div>
+      <time id="clock"></time>
+      <button id="mask" aria-label="隐藏会话内容" title="隐藏会话内容" data-icon="eye"></button>
+      <div class="rule"></div>
+      <button id="follow" aria-pressed="true" title="切换到最新开始的任务">
+        <span>自动跟随</span><i></i>
+      </button>
+      <button id="about" aria-label="连接说明" title="连接说明" data-icon="info"></button>
+    </header>
+    <div class="layout">
+      <aside id="sidebar">
+        <nav class="tabs">
+          <button id="recent" aria-pressed="true">现场</button>
+          <button id="history" aria-pressed="false">历史会话</button>
+        </nav>
+        <div id="sessions"></div>
+        <section class="feed">
+          <div class="feed-title">
+            <span data-icon="pulse"></span><b>执行记录</b><small id="records"></small>
+          </div>
+          <div id="feed"></div>
+        </section>
+        <footer>
+          <span data-icon="shield"></span>本机只读<span class="spacer"></span><span id="sync"></span>
+        </footer>
+      </aside>
+      <main>
+        <div id="head">
+          <section class="heading">
+            <h2 id="title">正在连接 Hermes</h2>
+            <div id="meta"></div>
+          </section>
+          <button id="replay" hidden><i data-icon="play"></i><span>回看执行</span></button>
+          <div class="switch" id="modes">
+            <button id="gallery" aria-pressed="true" aria-label="主题大屏" title="主题大屏">
+              <i data-icon="gallery"></i><span>大屏</span>
+            </button>
+            <button aria-pressed="true" id="orbit" aria-label="蜂群轨道" title="蜂群轨道">
+              <i data-icon="orbit"></i><span>蜂群</span>
+            </button>
+            <button aria-pressed="false" id="graph" aria-label="工作画布">
+              <i data-icon="graph"></i><span>画布</span>
+            </button>
+            <button aria-pressed="false" id="list" aria-label="时间线">
+              <i data-icon="list"></i><span>时间线</span>
+            </button>
+          </div>
+        </div>
+        <nav id="themeBar" aria-label="九个大屏主题"></nav>
+        <div id="notice" hidden></div>
+        <div id="viewport">
+          <section id="screens" hidden>
+            <header class="scope-header">
+              <div class="scope-name">
+                <small data-slot="number"></small><strong data-slot="en"></strong><b data-slot="name"></b>
+              </div>
+              <span class="scope-stage" data-slot="stage"></span>
+              <span class="scope-head-info" data-slot="stat"></span>
+              <div class="scope-actions">
+                <button id="tour" aria-pressed="false" title="每 12 秒轮换场景，不会发起任务">
+                  <i data-icon="tour"></i><span>巡展</span>
+                </button>
+                <button id="goBack" aria-label="上一个主题" data-icon="prev" title="上一个主题"></button>
+                <button id="goNext" aria-label="下一个主题" data-icon="next" title="下一个主题"></button>
+                <button
+                  id="hold"
+                  data-icon="pause"
+                  aria-label="暂停或继续场景运动"
+                  aria-pressed="false"
+                  title="暂停场景运动"
+                ></button>
+                <button id="theater" data-icon="expand" aria-label="切换大屏" title="切换大屏"></button>
+              </div>
+            </header>
+            <div class="scope-ribbon" data-slot="ribbon"></div>
+            <div class="scope-panels">
+              <div data-slot="left"></div>
+              <div class="scope-hub" data-slot="main"></div>
+              <div data-slot="right"></div>
+            </div>
+            <div class="scope-strip">
+              <div data-slot="strip"></div>
+              <section data-slot="spark"></section>
+            </div>
+            <div class="scope-ticker"><i></i><span data-slot="step"></span></div>
+          </section>
+
+          <section id="orbitView" aria-label="蜂群轨道">
+            <canvas id="orbits" aria-label="拖动可改变旋转角度，带编号的卫星代表子 Agent"></canvas>
+            <div class="orbit-labels"></div>
+            <div class="orbital-heading">
+              <div><i></i><b id="orbitMode">本机监听</b><span id="orbitReadout"></span></div>
+              <button
+                id="expand"
+                data-icon="expand"
+                title="沉浸模式"
+                aria-label="切换沉浸模式"
+                aria-pressed="false"
+              ></button>
+            </div>
+            <button id="orbitPrompt" aria-label="查看任务输入" title="查看任务输入">
+              HERMES<b id="orbitStatus"></b>
+            </button>
+            <div id="dock">
+              <button id="orbitLatest">
+                <i data-icon="pulse"></i><b id="orbitCaption"></b><span id="orbitPreview"></span
+                ><i data-icon="arrow"></i>
+              </button>
+              <div class="spin-controls">
+                <button id="rotate" title="暂停自转"><i data-icon="orbit"></i><span>暂停自转</span></button>
+                <button id="spin" title="自转速度" aria-label="调节自转速度">1×</button>
+                <button id="recenter" data-icon="fit" title="重置视角" aria-label="重置视角"></button>
+              </div>
+            </div>
+          </section>
+          <div id="space" hidden>
+            <div id="ruler" aria-hidden="true"></div>
+            <div id="scene">
+              <div id="world"></div>
+              <div id="core">
+                <canvas id="sphere" width="480" height="480" aria-label="网关心跳"></canvas>
+                <button id="root" aria-label="查看当前任务">
+                  <b>HERMES</b><span id="coreText"></span>
+                </button>
+              </div>
+            </div>
+            <div id="readout"><span id="modeText"></span><span id="counts"></span></div>
+            <div id="center"></div>
+            <div id="zoom" hidden>
+              <button id="minus" aria-label="缩小" data-icon="minus"></button>
+              <button id="level" title="还原到 100%">100%</button>
+              <button id="plus" aria-label="放大" data-icon="plus"></button>
+              <div class="rule"></div>
+              <button id="fit" aria-label="适应画布" title="适应画布" data-icon="fit"></button>
+            </div>
+            <div id="usage"></div>
+          </div>
+          <div id="timeline" hidden></div>
+          <section id="detail" hidden>
+            <div>
+              <h3>执行详情</h3>
+              <button data-icon="close" aria-label="关闭执行详情" id="close"></button>
+            </div>
+            <article id="details"></article>
+          </section>
+        </div>
+        <div id="deck">
+          <div class="monitor-title"><i data-icon="pulse"></i>网关心跳</div>
+          <svg
+            id="pulses"
+            viewBox="0 0 380 38"
+            preserveAspectRatio="none"
+            aria-label="最近 60 次真实网关查询耗时"
+          >
+            <defs>
+              <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#43dcff" stop-opacity=".33" />
+                <stop offset="1" stop-color="#43dcff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path id="area" fill="url(#fade)" />
+            <path
+              id="line"
+              fill="none"
+              stroke="#62d8ff"
+              stroke-width="1.6"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle id="spot" r="3" fill="#cdffff" />
+          </svg>
+          <div id="latency" title="查询本机 Hermes 会话列表的往返用时">— ms</div>
+          <div class="meter"><span>运行会话</span><b id="busy">—</b></div>
+          <div class="meter"><span>子 Agent</span><b id="workers">—</b></div>
+          <div class="meter"><span>可见事件</span><b id="total">—</b></div>
+        </div>
+        <div id="player" hidden>
+          <button id="playpause" aria-label="播放或暂停"></button>
+          <b id="sourceText">实录</b><time id="position"></time>
+          <input type="range" id="seek" min="0" step="1" aria-label="回看进度" />
+          <button id="speed">1×</button>
+          <button id="return">返回现场</button>
+        </div>
+      </main>
+    </div>
+    <dialog id="help">
+      <div class="dialog-head">
+        <h3>连接本地 Hermes</h3>
+        <button id="dismiss" aria-label="关闭" data-icon="close"></button>
+      </div>
+      <p>
+        按 1–9 切换大屏主题。巡展每 12 秒切换一个主题，不发送指令。按 Esc 退出沉浸模式。继续在原来的 Hermes
+        客户端中发送任务。这里只观察当前网关授权的可见会话，不发送指令、不处理审批。
+      </p>
+      <p>如果想从命令行验证，可以在自己的终端运行下面的命令。它会真实调用你配置的模型。</p>
+      <pre>
+hermes chat --cli --source cli -t todo -q "请用 todo_list 规划两步，给我一份周末徒步准备清单，然后更新完成状态。"</pre>
+      <p>
+        蜂群视图里，带编号的卫星对应真实子
+        Agent，星尘和自转只用于呈现空间。可以拖动旋转、按编号查看子任务，或暂停自转。光丝蜘蛛空闲时待命。水母游动、转轮和光效是场景动效，任务标签和状态来自真实事件。回放结束后保持环境动效，不再推进任务。网关往返曲线来自实际查询。连线上仅在收到对应事件时才传递光点。回看使用本次运行期间记录的实际接收时间。默认隐藏的一次性任务、内部任务和其他网关不会自动出现。断线或事件过期时，能恢复的记录以
+        Hermes 返回的数据为准。
+      </p>
+      <p>
+        当前进程只在内存中维护现场记录。历史从 Hermes
+        按需读取。工具输出和回复可能含私人内容，对外展示前请隐藏内容。
+      </p>
+    </dialog>
+  </body>
+</html>
